@@ -134,3 +134,30 @@ end, { noremap = true, silent = true })
 --:vmap
 --:imap
 --
+
+
+--------------------------------------
+-- To debug
+--------------------------------------
+-- Keyboard shortcut
+vim.keymap.set("n", "<leader>db", function()
+    vim.cmd("packadd termdebug")
+    vim.cmd("Termdebug")
+end, { desc = "Start debugging" })
+
+-- Custom command
+vim.api.nvim_create_user_command("Debug", function()
+    vim.cmd("packadd termdebug")
+    vim.cmd("Termdebug")
+end, {})
+-- Switch to UDB
+vim.keymap.set("n", "<leader>du", function()
+    vim.g.termdebugger = "udb"
+    print("Debugger set to UDB")
+end, { desc = "Use UDB" })
+
+-- Switch to GDB
+vim.keymap.set("n", "<leader>dg", function()
+    vim.g.termdebugger = "gdb"
+    print("Debugger set to GDB")
+end, { desc = "Use GDB" })
