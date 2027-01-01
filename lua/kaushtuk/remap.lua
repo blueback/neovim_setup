@@ -141,13 +141,17 @@ end, { noremap = true, silent = true })
 --------------------------------------
 -- Keyboard shortcut
 vim.keymap.set("n", "<leader>db", function()
+    vim.g.termdebug_wide = 1
     vim.cmd("packadd termdebug")
+    vim.cmd("tabedit")
     vim.cmd("Termdebug")
 end, { desc = "Start debugging" })
 
 -- Custom command
 vim.api.nvim_create_user_command("Debug", function()
+    vim.g.termdebug_wide = 1
     vim.cmd("packadd termdebug")
+    vim.cmd("tabedit")
     vim.cmd("Termdebug")
 end, {})
 -- Switch to UDB
