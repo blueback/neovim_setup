@@ -132,6 +132,7 @@ cmp.setup({
 vim.diagnostic.config({
     virtual_text = true,
 })
+vim.lsp.set_log_level("trace")
 
 ------------------------------------------------------------------------------------
 ------------- Toggle diagnostics for the current buffer with <leader>td ------------
